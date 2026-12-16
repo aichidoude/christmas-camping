@@ -1004,7 +1004,7 @@
       <span class="section-num" aria-hidden="true">03</span>
       <div class="section-title">
         <h2 id="gear-title">清单</h2>
-        <p>装备和餐饮都在这一页；勾选进度只保存在当前浏览器。</p>
+        <p>装备、餐饮和采购都在这一页；逐项勾选，出发前再核对一遍。</p>
       </div>
       <div class="section-art" aria-hidden="true">
         <span class="section-art-img" aria-hidden="true"></span>
@@ -1012,15 +1012,12 @@
     </div>
     <h3 class="sub-section-title">装备清单</h3>
     <div class="progress-card">
-      <div class="progress-row"><span>装备准备进度</span><strong id="gearProgressText">已就绪 4 / 13</strong></div>
-      <div class="progress-track" id="gearProgress" role="progressbar" aria-label="装备准备进度" aria-valuemin="0" aria-valuemax="13" aria-valuenow="4">
-        <span class="progress-fill" id="gearProgressBar" style="width:30.8%"></span>
+      <div class="progress-row"><span>装备准备进度</span><strong id="gearProgressText">已就绪 4 / 12</strong></div>
+      <div class="progress-track" id="gearProgress" role="progressbar" aria-label="装备准备进度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4">
+        <span class="progress-fill" id="gearProgressBar" style="width:33.3%"></span>
       </div>
     </div>
-    <h3 class="group-title">原清单 <span class="group-count">10 项</span></h3>
-    <div class="check-grid" id="gearBase"></div>
-    <h3 class="group-title">建议补充 <span class="group-count">3 项</span></h3>
-    <div class="check-grid" id="gearExtra"></div>
+    <div class="check-grid" id="gearList"></div>
     <h3 class="sub-section-title">餐饮与采购</h3>
     <div class="progress-card">
       <div class="progress-row"><span>采购进度</span><strong id="shopProgressText">已备齐 0 / 29</strong></div>
@@ -1196,23 +1193,19 @@
   }
 
   /* ---------- Data ---------- */
-  var gearBase = [
+  var gearItems = [
     { key: "gear-tianmu", name: "天幕", qty: "1", chip: "搞定", chipClass: "chip-green", done: true },
     { key: "gear-table", name: "桌子", qty: "2", chip: "待确认", chipClass: "chip-amber" },
-    { key: "gear-small-table", name: "小桌子", qty: "1", chip: "待确认", chipClass: "chip-amber" },
-    { key: "gear-mat", name: "野餐垫", qty: "1", chip: "搞定", chipClass: "chip-green", done: true },
     { key: "gear-camp-chair", name: "露营椅", qty: "8", chip: "搞定", chipClass: "chip-green", done: true },
+    { key: "gear-mat", name: "野餐垫", qty: "1", chip: "搞定", chipClass: "chip-green", done: true },
     { key: "gear-grill", name: "烧烤架", qty: "1", chip: "待确认", chipClass: "chip-amber" },
     { key: "gear-charcoal", name: "木炭", qty: "若干", chip: "搞定", chipClass: "chip-green", done: true },
-    { key: "gear-speaker", name: "音响", qty: "1", chip: "自带", chipClass: "chip-blue" },
     { key: "gear-stove", name: "卡式炉 + 气罐 + 两个锅", qty: "1", note: "含气罐、两个锅", chip: "自带", chipClass: "chip-blue" },
-    { key: "gear-frisbee", name: "飞盘", qty: "1", chip: "自带", chipClass: "chip-blue" }
-  ];
-
-  var gearExtra = [
-    { key: "extra-bbq-tools", name: "烧烤工具", qty: "1 套", note: "夹子、刷子、锡纸、竹签、点火器、手套" },
-    { key: "extra-tableware", name: "餐具", qty: "按人数", note: "纸盘、杯、餐具、开瓶器" },
-    { key: "extra-clean", name: "垃圾袋 / 抽纸 / 湿巾 / 抹布", qty: "若干", note: "清洁，垃圾全部带走" }
+    { key: "extra-bbq-tools", name: "烧烤工具", qty: "1 套", note: "夹子、刷子、锡纸、竹签、点火器、手套", chip: "待确认", chipClass: "chip-amber" },
+    { key: "extra-tableware", name: "餐具", qty: "按人数", note: "纸盘、杯、餐具、开瓶器", chip: "待确认", chipClass: "chip-amber" },
+    { key: "gear-speaker", name: "音响", qty: "1", chip: "自带", chipClass: "chip-blue" },
+    { key: "gear-frisbee", name: "飞盘", qty: "1", chip: "自带", chipClass: "chip-blue" },
+    { key: "extra-clean", name: "垃圾袋 / 抽纸 / 湿巾 / 抹布", qty: "若干", note: "清洁，垃圾全部带走", chip: "待确认", chipClass: "chip-amber" }
   ];
 
   var shop = {
@@ -1361,8 +1354,7 @@
     container.appendChild(frag);
   }
 
-  renderItems(document.getElementById("gearBase"), gearBase, "gear");
-  renderItems(document.getElementById("gearExtra"), gearExtra, "gear");
+  renderItems(document.getElementById("gearList"), gearItems, "gear");
   renderItems(document.getElementById("samsList"), shop.sams, "shop");
   renderItems(document.getElementById("hemaList"), shop.hema, "shop");
   renderItems(document.getElementById("deliveryList"), shop.delivery, "shop");
