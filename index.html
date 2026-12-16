@@ -704,14 +704,15 @@
   .section-head.has-art{
     position:relative;
     margin:-32px -34px 24px;
-    padding:28px 34px 26px;
+    min-height:190px;
+    padding:32px 34px 30px;
     border-radius:26px 26px 0 0;
     background-color:#FFFDF7;
     background-image:
-      linear-gradient(105deg,rgba(255,253,247,.98) 0%,rgba(255,253,247,.94) 38%,rgba(255,253,247,.62) 70%,rgba(255,253,247,.36) 100%),
+      linear-gradient(105deg,rgba(255,253,247,.98) 0%,rgba(255,253,247,.95) 30%,rgba(255,253,247,.72) 60%,rgba(255,253,247,.32) 100%),
       var(--page-art);
     background-position:center,right center;
-    background-size:100% 100%,auto 160%;
+    background-size:100% 100%,auto 180%;
     background-repeat:no-repeat,no-repeat;
     border-bottom:1px solid rgba(199,154,69,.3);
     box-shadow:inset 0 -1px 0 rgba(255,255,255,.6);
@@ -767,13 +768,13 @@
   .tl-item.is-current .tl-time{color:var(--red-deep)}
 
   @media (max-width:820px){
-    .section-head.has-art{margin:-26px -22px 20px;padding:24px 22px 22px;background-size:100% 100%,auto 150%}
+    .section-head.has-art{margin:-26px -22px 20px;min-height:160px;padding:26px 22px 24px;background-size:100% 100%,auto 170%}
   }
   @media (max-width:720px){
     .check-subnav{top:68px}
   }
   @media (max-width:560px){
-    .section-head.has-art{margin:-22px -16px 18px;padding:20px 16px 18px;background-size:100% 100%,auto 140%}
+    .section-head.has-art{margin:-22px -16px 18px;min-height:140px;padding:22px 16px 20px;background-size:100% 100%,auto 160%}
     .progress-card{gap:12px}
     .progress-ring{flex-basis:64px;width:64px;height:64px}
     .ring-value{font-size:12px}
@@ -1013,9 +1014,6 @@
       <div class="section-title">
         <h2 id="schedule-title">行程</h2>
       </div>
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
-      </div>
     </div>
     <h3 class="group-title schedule-group">集合</h3>
     <div class="meeting-strip">
@@ -1116,9 +1114,6 @@
         <h2 id="activities-title">圣诞活动</h2>
         <p><svg class="sec-ico" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ico-gift"></use></svg>热饮、桌游、烟花，还有圣诞礼物大作战。</p>
       </div>
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
-      </div>
     </div>
     <article class="battle-card" aria-labelledby="battle-title">
       <div class="battle-head">
@@ -1202,9 +1197,6 @@
       <div class="section-title">
         <h2 id="gear-title">清单</h2>
         <p><svg class="sec-ico" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ico-hat"></use></svg>装备、餐饮和采购都在这一页；逐项勾选，出发前再核对一遍。</p>
-      </div>
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
       </div>
     </div>
     <nav class="check-subnav" id="gearSubnav" aria-label="清单分区">
@@ -1293,9 +1285,6 @@
       <div class="section-title">
         <h2 id="tips-title">提示</h2>
         <p><svg class="sec-ico" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#ico-santa"></use></svg>出发前逐项打勾，安全提醒出门前再看一眼。</p>
-      </div>
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
       </div>
     </div>
     <h3 class="sub-section-title">出发前准备</h3>
