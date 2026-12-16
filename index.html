@@ -791,6 +791,43 @@
     .progress-ring{flex-basis:64px;width:64px;height:64px}
     .ring-value{font-size:12px}
   }
+
+  /* Full-screen chapter card that appears briefly on page entry. */
+  .page-intro{
+    position:fixed;inset:0;z-index:90;display:none;
+    padding:clamp(8px,2vmin,24px);
+    background:radial-gradient(circle at 50% 42%,rgba(27,78,52,.98) 0%,rgba(8,34,22,.995) 62%,rgba(4,20,13,1) 100%);
+    overflow:hidden;pointer-events:none;
+  }
+  .page-intro.is-playing{display:flex;animation:pageIntroVeil 1.35s ease both}
+  .page-intro-card{
+    flex:1;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;
+    background-color:#F5EBDC;background-position:center;background-size:cover;background-repeat:no-repeat;
+    border:clamp(7px,1.4vmin,16px) solid #FFFDF8;
+    border-radius:clamp(20px,3.2vmin,38px);
+    box-shadow:0 35px 90px rgba(0,0,0,.45);
+    transform-origin:center;will-change:transform,opacity;
+  }
+  .page-intro[data-page="schedule"] .page-intro-card{background-image:var(--art-schedule)}
+  .page-intro[data-page="activities"] .page-intro-card{background-image:var(--art-activities)}
+  .page-intro[data-page="gear"] .page-intro-card{background-image:var(--art-gear)}
+  .page-intro[data-page="tips"] .page-intro-card{background-image:var(--art-tips)}
+  .page-intro.is-playing .page-intro-card{animation:pageIntroCard 1.35s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pageIntroVeil{
+    0%{opacity:0}
+    12%{opacity:1}
+    78%{opacity:1}
+    100%{opacity:0}
+  }
+  @keyframes pageIntroCard{
+    0%{opacity:0;transform:scale(.86) rotate(0deg)}
+    20%{opacity:1;transform:scale(1) rotate(0deg)}
+    42%{opacity:1;transform:scale(1) rotate(0deg)}
+    100%{opacity:0;transform:scale(.92) rotate(360deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .page-intro{display:none!important}
+  }
 </style>
 </head>
 <body id="top" class="is-home">
@@ -1022,9 +1059,6 @@
   <!-- 01 -->
   <section class="section panel" id="schedule" aria-labelledby="schedule-title">
     <div class="section-head has-art">
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
-      </div>
       <span class="section-num" aria-hidden="true">01</span>
       <div class="section-title">
         <h2 id="schedule-title">行程</h2>
@@ -1124,9 +1158,6 @@
   <!-- 02 -->
   <section class="section panel" id="activities" aria-labelledby="activities-title">
     <div class="section-head has-art">
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
-      </div>
       <span class="section-num" aria-hidden="true">02</span>
       <div class="section-title">
         <h2 id="activities-title">圣诞活动</h2>
@@ -1211,9 +1242,6 @@
   <!-- 03 -->
   <section class="section panel" id="gear" aria-labelledby="gear-title">
     <div class="section-head has-art">
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
-      </div>
       <span class="section-num" aria-hidden="true">03</span>
       <div class="section-title">
         <h2 id="gear-title">清单</h2>
@@ -1302,9 +1330,6 @@
   <!-- 04 -->
   <section class="section panel" id="tips" aria-labelledby="tips-title">
     <div class="section-head has-art">
-      <div class="section-art" aria-hidden="true">
-        <span class="section-art-img" aria-hidden="true"></span>
-      </div>
       <span class="section-num" aria-hidden="true">04</span>
       <div class="section-title">
         <h2 id="tips-title">提示</h2>
@@ -1354,6 +1379,10 @@
   </section>
 
 </main>
+
+<div class="page-intro" id="pageIntro" aria-hidden="true">
+  <div class="page-intro-card"></div>
+</div>
 
 <footer class="footer">
   <div class="footer-ornaments" aria-hidden="true">
@@ -1642,6 +1671,31 @@
     return panelIds.indexOf(hash) !== -1 ? hash : null;
   }
 
+  var pageIntro = document.getElementById("pageIntro");
+  var pageIntroTimer = null;
+
+  function playPageIntro(id) {
+    if (!pageIntro) return;
+    if (pageIntroTimer) {
+      clearTimeout(pageIntroTimer);
+      pageIntroTimer = null;
+    }
+    var isContentPage = id === "schedule" || id === "activities" || id === "gear" || id === "tips";
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isContentPage || prefersReduced) {
+      pageIntro.classList.remove("is-playing");
+      return;
+    }
+    pageIntro.setAttribute("data-page", id);
+    pageIntro.classList.remove("is-playing");
+    void pageIntro.offsetWidth;
+    pageIntro.classList.add("is-playing");
+    pageIntroTimer = setTimeout(function () {
+      pageIntro.classList.remove("is-playing");
+      pageIntroTimer = null;
+    }, 1450);
+  }
+
   function showPanel(id, shouldScroll) {
     if (panelIds.indexOf(id) === -1) id = "home";
     document.body.classList.toggle("is-home", id === "home");
@@ -1650,14 +1704,6 @@
     panels.forEach(function (panel) {
       var active = panel.id === id;
       panel.classList.toggle("active", active);
-      var art = panel.querySelector(".section-art");
-      if (art) {
-        art.classList.remove("is-spinning");
-        if (active) {
-          void art.offsetWidth;
-          art.classList.add("is-spinning");
-        }
-      }
     });
     navLinks.forEach(function (link) {
       var active = link.getAttribute("href") === "#" + id;
@@ -1677,6 +1723,7 @@
       }
     }
     window.dispatchEvent(new CustomEvent("camp:panel", { detail: { id: id } }));
+    playPageIntro(id);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (link) {
