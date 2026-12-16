@@ -165,19 +165,18 @@
     text-shadow:0 2px 30px rgba(0,0,0,.25);
   }
   .hero-sub{margin:0 0 14px;font-size:16px;letter-spacing:.12em;color:rgba(248,243,228,.8)}
-  .hero-facts{
-    list-style:none;margin:0 0 18px;padding:0;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px;
+  .hero-story{margin:0 0 16px;max-width:620px}
+  .hero-story-title{
+    margin:0 0 10px;font-family:var(--font-serif);
+    font-size:clamp(22px,2.5vw,30px);font-weight:700;line-height:1.35;
+    letter-spacing:.06em;color:#F3D99F;text-shadow:0 2px 18px rgba(0,0,0,.22);
   }
-  .hero-facts li{
-    display:flex;flex-direction:column;gap:2px;
-    padding:11px 14px;border-radius:14px;
-    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  }
-  .fact-k{font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(231,201,138,.78)}
-  .fact-v{font-size:14.5px;font-weight:600;line-height:1.55;color:#F7F1E1}
-  .fact-pending{color:#E7C27C}
+  .hero-story-text{margin:0 0 12px;font-size:14px;line-height:1.8;color:rgba(248,243,228,.9);text-shadow:0 1px 8px rgba(40,0,0,.22)}
+  .hero-story-info{list-style:none;display:grid;gap:4px;margin:0 0 12px;padding:0}
+  .hero-story-info li{font-size:13.5px;line-height:1.65;color:rgba(248,243,228,.9);text-shadow:0 1px 8px rgba(40,0,0,.22)}
+  .hero-story-gift{margin:0 0 10px;font-size:14px;line-height:1.75;color:rgba(248,243,228,.9);text-shadow:0 1px 8px rgba(40,0,0,.22)}
+  .hero-story-gift strong{color:var(--gold-light);font-weight:700}
+  .hero-story-closing{margin:0;font-size:14px;line-height:1.75;color:var(--gold-light);font-weight:700;text-shadow:0 1px 8px rgba(40,0,0,.22)}
   .hero-rain{
     display:inline-flex;align-items:center;gap:8px;
     margin:0 0 22px;padding:8px 13px;border-radius:999px;
@@ -492,8 +491,6 @@
   .footer-ornaments span::after{content:"";position:absolute;left:50%;top:calc(100% - 4px);width:9px;height:6px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(180deg,#EFCB8A,#A7762E)}
   .footer-star{color:#D9B36B;font-size:18px;line-height:1;margin-bottom:8px}
   .footer-eyebrow{margin:0 0 9px;font-family:var(--font-script);font-size:clamp(23px,3vw,30px);font-weight:400;line-height:1.2;letter-spacing:.01em;color:#E4BA75}
-  .footer-title{margin:0 0 12px;font-family:var(--font-serif);font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:.06em;color:#FBF6E8}
-  .footer-note{margin:0;font-size:12.5px;line-height:1.7;color:rgba(248,243,228,.55)}
   .footer-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
   .footer .btn-ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);color:#F7F1E1;padding:9px 14px;font-size:13px}
   .footer .btn-ghost:hover{background:rgba(255,255,255,.1)}
@@ -541,7 +538,6 @@
     .hero{padding:56px 0 88px}
     .hero-snow{height:48px}
     .hero-title{font-size:clamp(44px,11.5vw,64px)}
-    .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
     .hero-gallery{gap:12px}
     .activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .timeline{--tw:82px}
@@ -571,6 +567,8 @@
     .hero{padding:46px 0 78px}
     .hero-snow{height:44px}
     .hero-sub{font-size:14.5px;letter-spacing:.06em}
+    .hero-story-text,.hero-story-gift,.hero-story-closing{font-size:13px}
+    .hero-story-info li{font-size:12.5px}
     .timeline{--tw:76px}
     .tl-time{font-size:12px}
     .timeline::before{left:calc(var(--tw) + 11px)}
@@ -760,14 +758,18 @@
     <p class="hero-eyebrow"><span class="hero-spark" aria-hidden="true">✦</span>Merry Christmas<span class="hero-spark" aria-hidden="true">✦</span></p>
     <h1 class="hero-title" id="home-title">圣诞露营日</h1>
     <p class="hero-sub">2026.12.20 · 惠州狮子岛</p>
-    <ul class="hero-facts">
-      <li><span class="fact-k">日期</span><span class="fact-v">2026.12.20</span></li>
-      <li><span class="fact-k">时间</span><span class="fact-v">09:00（暂定）</span></li>
-      <li><span class="fact-k">人数</span><span class="fact-v">8 人（暂定）</span></li>
-      <li><span class="fact-k">集合</span><span class="fact-v">天空之城 T2 2L 门口</span></li>
-      <li><span class="fact-k">交通</span><span class="fact-v">自行前往 · 单程约 2 小时</span></li>
-      <li><span class="fact-k">返程</span><span class="fact-v">18:30 返程 · 约 20:30 聚餐</span></li>
-    </ul>
+    <div class="hero-story">
+      <h2 class="hero-story-title">「拐棍糖海滨奇遇夜」🎄✨</h2>
+      <p class="hero-story-text">🏝️ 圣诞的甜蜜，结合海滨的辽阔与自由。让🌊海浪、🍷热红酒、🎆烟花和 8 位朋友，共同编织充满探索感、温暖又梦幻的一天。</p>
+      <ul class="hero-story-info">
+        <li>📍 奇遇地：惠州狮子岛</li>
+        <li>🕙 启程时间：2026 年 12 月 20 日 09:00 集合 / 09:10 出发</li>
+        <li>🚗 集合点：天空之城 T2 2L 门口</li>
+        <li>🚙 前往方式：两辆车前往，单程约 2 小时</li>
+      </ul>
+      <p class="hero-story-gift"><strong>🎁 惊喜预告：</strong>请大家每人准备一份“特别的圣诞礼物盲盒”（💰100–200 元），现场将开启圣诞礼物大作战，看看你会遇见谁的奇遇心意～</p>
+      <p class="hero-story-closing">🌟 期待与你，共赴这场狮子岛海边的甜梦奇遇！🌟</p>
+    </div>
     <p class="hero-rain"><span aria-hidden="true">☔</span>如遇下雨，改到创智云城公共厨房室内</p>
     <div class="hero-actions">
       <a class="btn btn-red" href="#schedule">
@@ -901,7 +903,7 @@
     </ul>
     <div class="note">
       <span class="note-mark" aria-hidden="true">✦</span>
-      <p><strong>小提醒：</strong>12 月惠州约 17:50 日落，建议把飞盘等户外游戏放在 16:00 前，16:00 后转桌游和圣诞活动，并提前备好照明。</p>
+      <p><strong>小提醒：</strong>12 月惠州约 17:50 日落，建议把飞盘等户外游戏放在 16:00 前，16:00 后转桌游和圣诞活动。</p>
     </div>
     <div class="note">
       <span class="note-mark" aria-hidden="true">☔</span>
@@ -1010,14 +1012,14 @@
     </div>
     <h3 class="sub-section-title">装备清单</h3>
     <div class="progress-card">
-      <div class="progress-row"><span>装备准备进度</span><strong id="gearProgressText">已就绪 5 / 18</strong></div>
-      <div class="progress-track" id="gearProgress" role="progressbar" aria-label="装备准备进度" aria-valuemin="0" aria-valuemax="18" aria-valuenow="5">
-        <span class="progress-fill" id="gearProgressBar" style="width:27.8%"></span>
+      <div class="progress-row"><span>装备准备进度</span><strong id="gearProgressText">已就绪 4 / 13</strong></div>
+      <div class="progress-track" id="gearProgress" role="progressbar" aria-label="装备准备进度" aria-valuemin="0" aria-valuemax="13" aria-valuenow="4">
+        <span class="progress-fill" id="gearProgressBar" style="width:30.8%"></span>
       </div>
     </div>
-    <h3 class="group-title">原清单 <span class="group-count">11 项</span></h3>
+    <h3 class="group-title">原清单 <span class="group-count">10 项</span></h3>
     <div class="check-grid" id="gearBase"></div>
-    <h3 class="group-title">建议补充 <span class="group-count">7 项</span></h3>
+    <h3 class="group-title">建议补充 <span class="group-count">3 项</span></h3>
     <div class="check-grid" id="gearExtra"></div>
     <h3 class="sub-section-title">餐饮与采购</h3>
     <div class="progress-card">
@@ -1154,8 +1156,6 @@
   <div class="container">
     <div class="footer-star" aria-hidden="true">✦</div>
     <p class="footer-eyebrow">Merry Christmas</p>
-    <p class="footer-title">圣诞快乐，玩得开心！</p>
-    <p class="footer-note">2026.12.20 · 惠州狮子岛 · 勾选记录只保存在当前浏览器</p>
     <div class="footer-actions">
       <button class="btn btn-ghost" type="button" id="resetChecks">清空勾选记录</button>
       <a class="btn btn-ghost" href="#top">回到顶部 ↑</a>
@@ -1197,27 +1197,22 @@
 
   /* ---------- Data ---------- */
   var gearBase = [
-    { key: "gear-tianmu", name: "天幕", qty: "2", chip: "搞定", chipClass: "chip-green", done: true },
+    { key: "gear-tianmu", name: "天幕", qty: "1", chip: "搞定", chipClass: "chip-green", done: true },
     { key: "gear-table", name: "桌子", qty: "2", chip: "待确认", chipClass: "chip-amber" },
     { key: "gear-small-table", name: "小桌子", qty: "1", chip: "待确认", chipClass: "chip-amber" },
-    { key: "gear-mat", name: "野餐垫", qty: "2–3", chip: "搞定", chipClass: "chip-green", done: true },
+    { key: "gear-mat", name: "野餐垫", qty: "1", chip: "搞定", chipClass: "chip-green", done: true },
     { key: "gear-camp-chair", name: "露营椅", qty: "8", chip: "搞定", chipClass: "chip-green", done: true },
-    { key: "gear-other-chair", name: "其他椅子", qty: "8", chip: "搞定", chipClass: "chip-green", done: true },
-    { key: "gear-grill", name: "烧烤架", qty: "2", chip: "待确认", chipClass: "chip-amber" },
+    { key: "gear-grill", name: "烧烤架", qty: "1", chip: "待确认", chipClass: "chip-amber" },
     { key: "gear-charcoal", name: "木炭", qty: "若干", chip: "搞定", chipClass: "chip-green", done: true },
     { key: "gear-speaker", name: "音响", qty: "1", chip: "自带", chipClass: "chip-blue" },
-    { key: "gear-stove", name: "卡式炉 + 气罐 + 两个锅", qty: "2", note: "含气罐、两个锅", chip: "自带", chipClass: "chip-blue" },
+    { key: "gear-stove", name: "卡式炉 + 气罐 + 两个锅", qty: "1", note: "含气罐、两个锅", chip: "自带", chipClass: "chip-blue" },
     { key: "gear-frisbee", name: "飞盘", qty: "1", chip: "自带", chipClass: "chip-blue" }
   ];
 
   var gearExtra = [
-    { key: "extra-light", name: "露营灯 / 串灯 / 头灯", qty: "若干", note: "天黑后照明、收营；串灯做氛围" },
     { key: "extra-bbq-tools", name: "烧烤工具", qty: "1 套", note: "夹子、刷子、锡纸、竹签、点火器、手套" },
     { key: "extra-tableware", name: "餐具", qty: "按人数", note: "纸盘、杯、餐具、开瓶器" },
-    { key: "extra-cooler", name: "保温箱 + 冰袋", qty: "1–2", note: "肉类、饮料、水果保鲜" },
-    { key: "extra-clean", name: "垃圾袋 / 抽纸 / 湿巾 / 抹布", qty: "若干", note: "清洁，垃圾全部带走" },
-    { key: "extra-power", name: "充电宝 / 音响充电线", qty: "若干" },
-    { key: "extra-cloth", name: "桌布 / 防潮垫", qty: "按需", note: "提升舒适度" }
+    { key: "extra-clean", name: "垃圾袋 / 抽纸 / 湿巾 / 抹布", qty: "若干", note: "清洁，垃圾全部带走" }
   ];
 
   var shop = {
@@ -1238,7 +1233,7 @@
     ],
     delivery: [
       { key: "shop-delivery-pizza", name: "披萨", chip: "备选", chipClass: "chip-gray" },
-      { key: "shop-delivery-water", name: "两大桶水", qty: "2 桶", note: "可另冻两瓶水当冰袋" },
+      { key: "shop-delivery-water", name: "两大桶水", qty: "2 桶" },
       { key: "shop-delivery-juewei", name: "绝味", qty: "适量" }
     ],
     activity: [
@@ -1273,8 +1268,7 @@
       title: "出发前 1 天",
       items: [
         { key: "prep-d1-1", name: "验收食材（含盒马烧烤食材）；肉类腌好，水果洗净" },
-        { key: "prep-d1-2", name: "冻冰袋、冻两瓶水" },
-        { key: "prep-d1-3", name: "音响、充电宝、露营灯充满电" },
+        { key: "prep-d1-3", name: "音响充满电" },
         { key: "prep-d1-4", name: "礼物包装、写好口号和编号，清点礼物" },
         { key: "prep-d1-5", name: "装备清点装车" }
       ]
