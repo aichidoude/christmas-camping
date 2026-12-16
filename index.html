@@ -1012,16 +1012,16 @@
     </div>
     <h3 class="sub-section-title">装备清单</h3>
     <div class="progress-card">
-      <div class="progress-row"><span>装备准备进度</span><strong id="gearProgressText">已就绪 4 / 12</strong></div>
-      <div class="progress-track" id="gearProgress" role="progressbar" aria-label="装备准备进度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4">
-        <span class="progress-fill" id="gearProgressBar" style="width:33.3%"></span>
+      <div class="progress-row"><span>装备准备进度</span><strong id="gearProgressText">已就绪 4 / 13</strong></div>
+      <div class="progress-track" id="gearProgress" role="progressbar" aria-label="装备准备进度" aria-valuemin="0" aria-valuemax="13" aria-valuenow="4">
+        <span class="progress-fill" id="gearProgressBar" style="width:30.8%"></span>
       </div>
     </div>
     <div class="check-grid" id="gearList"></div>
     <h3 class="sub-section-title">餐饮与采购</h3>
     <div class="progress-card">
-      <div class="progress-row"><span>采购进度</span><strong id="shopProgressText">已备齐 0 / 29</strong></div>
-      <div class="progress-track" id="shopProgress" role="progressbar" aria-label="采购进度" aria-valuemin="0" aria-valuemax="29" aria-valuenow="0">
+      <div class="progress-row"><span>采购进度</span><strong id="shopProgressText">已备齐 0 / 22</strong></div>
+      <div class="progress-track" id="shopProgress" role="progressbar" aria-label="采购进度" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0">
         <span class="progress-fill" id="shopProgressBar" style="width:0%"></span>
       </div>
     </div>
@@ -1033,7 +1033,6 @@
           <span class="store-tag">提前下单</span>
         </div>
         <div class="check-grid compact" id="samsList"></div>
-        <p class="store-note">圣诞树可作营地布置。</p>
       </article>
       <article class="store-card">
         <div class="store-head">
@@ -1055,16 +1054,25 @@
 
     <article class="store-card wide">
       <div class="store-head">
-        <h3>圣诞活动物料</h3>
+        <h3>酒水 / 饮品</h3>
+        <span class="store-tag">提前备好</span>
+      </div>
+      <div class="check-grid compact two-col" id="drinksList"></div>
+      <p class="store-note">红酒、伏特加用于热红酒和火焰酒；肉桂粉可选。</p>
+    </article>
+
+    <article class="store-card wide">
+      <div class="store-head">
+        <h3>圣诞物料</h3>
         <span class="store-tag">提前一天买齐</span>
       </div>
-      <div class="check-grid compact two-col" id="activityList"></div>
-      <p class="store-note">桌游确认谁带齐卡牌、筹码；礼物按 8 人准备，提前写好口号和编号。</p>
+      <div class="check-grid compact two-col" id="materialsList"></div>
+      <p class="store-note">圣诞树可作营地布置；礼物按 8 人准备。</p>
     </article>
 
     <div class="note">
       <span class="note-mark" aria-hidden="true">✦</span>
-      <p><strong>下单节奏：</strong>山姆、盒马提前一晚下单（盒马含烧烤食材）；当天 10:30 左右再叫披萨和水，避开午高峰。活动物料（酒、糖、礼物等）建议提前一天买齐。</p>
+      <p><strong>下单节奏：</strong>山姆、盒马提前一晚下单（盒马含烧烤食材）；当天 10:30 左右再叫披萨和水，避开午高峰。酒水和圣诞物料建议提前一天买齐。</p>
     </div>
   </section>
 
@@ -1205,14 +1213,14 @@
     { key: "extra-tableware", name: "餐具", qty: "按人数", note: "纸盘、杯、餐具、开瓶器", chip: "待确认", chipClass: "chip-amber" },
     { key: "gear-speaker", name: "音响", qty: "1", chip: "自带", chipClass: "chip-blue" },
     { key: "gear-frisbee", name: "飞盘", qty: "1", chip: "自带", chipClass: "chip-blue" },
+    { key: "gear-boardgames", name: "桌游", qty: "各 1 套", note: "狼人杀 / 阿瓦隆 / 德扑 / 忍者杀；确认谁带齐卡牌、筹码", chip: "待确认", chipClass: "chip-amber" },
     { key: "extra-clean", name: "垃圾袋 / 抽纸 / 湿巾 / 抹布", qty: "若干", note: "清洁，垃圾全部带走", chip: "待确认", chipClass: "chip-amber" }
   ];
 
   var shop = {
     sams: [
       { key: "shop-sams-chicken", name: "烤鸡", qty: "1" },
-      { key: "shop-sams-sushi", name: "寿司", qty: "1–2 盒" },
-      { key: "shop-sams-tree", name: "圣诞树", qty: "1" }
+      { key: "shop-sams-sushi", name: "寿司", qty: "1–2 盒" }
     ],
     hema: [
       { key: "shop-hema-bbq", name: "烧烤食材", qty: "1 批", note: "提前在盒马买好；明细：肉类、蔬菜、主食、调料" },
@@ -1222,29 +1230,25 @@
       { key: "shop-hema-apple", name: "苹果", qty: "适量", note: "热红酒" },
       { key: "shop-hema-orange", name: "橙子", qty: "适量", note: "热红酒" },
       { key: "shop-hema-hawthorn", name: "山楂", qty: "适量" },
-      { key: "shop-hema-steak", name: "牛排", qty: "适量" }
+      { key: "shop-hema-steak", name: "牛排", qty: "适量" },
+      { key: "shop-act-cherry", name: "车厘子", qty: "适量", note: "水果" },
+      { key: "shop-act-pineapple", name: "菠萝块", qty: "适量", note: "水果" }
     ],
     delivery: [
       { key: "shop-delivery-pizza", name: "披萨", chip: "备选", chipClass: "chip-gray" },
       { key: "shop-delivery-water", name: "两大桶水", qty: "2 桶" },
       { key: "shop-delivery-juewei", name: "绝味", qty: "适量" }
     ],
-    activity: [
+    drinks: [
       { key: "shop-act-wine", name: "红酒", qty: "2 瓶", note: "热红酒" },
       { key: "shop-act-vodka", name: "伏特加", qty: "1 瓶", note: "火焰酒" },
-      { key: "shop-act-marshmallow", name: "棉花糖", qty: "1 袋" },
-      { key: "shop-act-cinnamon", name: "肉桂粉", qty: "1 瓶", note: "火焰酒 / 热红酒可选" },
-      { key: "shop-act-sugar", name: "白糖", qty: "1 袋" },
-      { key: "shop-act-cherry", name: "车厘子", qty: "适量", note: "水果" },
-      { key: "shop-act-pineapple", name: "菠萝块", qty: "适量", note: "水果" },
-      { key: "shop-act-towel", name: "厨房纸巾", qty: "1 卷" },
-      { key: "shop-act-lighter", name: "打火机", qty: "1–2 个", note: "点炭 / 火焰酒" },
-      { key: "shop-act-fireworks", name: "烟花 / 仙女棒", qty: "适量", note: "先确认营地及当地规定允许燃放", chip: "待确认", chipClass: "chip-amber" },
+      { key: "shop-act-cinnamon", name: "肉桂粉", qty: "1 瓶", note: "火焰酒 / 热红酒可选" }
+    ],
+    materials: [
+      { key: "shop-sams-tree", name: "圣诞树", qty: "1", note: "作营地布置" },
       { key: "shop-act-stocking", name: "圣诞袜", qty: "按人数", note: "装饰" },
-      { key: "shop-act-notes", name: "纸条", qty: "若干", note: "写口号 / 编号" },
       { key: "shop-act-gifts", name: "礼物", qty: "8 份（暂定）", note: "每人 1 份" },
-      { key: "shop-act-wrap", name: "包装", qty: "若干", note: "礼物包装" },
-      { key: "shop-act-games", name: "桌游", qty: "各 1 套", note: "狼人杀 / 阿瓦隆 / 德扑 / 忍者杀", chip: "自带 / 确认", chipClass: "chip-blue" }
+      { key: "shop-act-fireworks", name: "烟花 / 仙女棒", qty: "适量", note: "先确认营地及当地规定允许燃放", chip: "待确认", chipClass: "chip-amber" }
     ]
   };
 
@@ -1358,7 +1362,8 @@
   renderItems(document.getElementById("samsList"), shop.sams, "shop");
   renderItems(document.getElementById("hemaList"), shop.hema, "shop");
   renderItems(document.getElementById("deliveryList"), shop.delivery, "shop");
-  renderItems(document.getElementById("activityList"), shop.activity, "shop");
+  renderItems(document.getElementById("drinksList"), shop.drinks, "shop");
+  renderItems(document.getElementById("materialsList"), shop.materials, "shop");
   prep.forEach(function (group) {
     var card = document.createElement("article");
     card.className = "prep-card";
