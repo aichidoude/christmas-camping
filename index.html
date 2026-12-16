@@ -274,10 +274,12 @@
   .section-title h2{margin:0;font-size:28px;font-weight:800;line-height:1.25;letter-spacing:.02em;color:var(--green-900)}
   .section-title p{margin:4px 0 0;font-size:14px;color:var(--muted)}
   .section-art{
-    flex:0 0 auto;width:160px;height:160px;margin-left:auto;overflow:hidden;
+    position:absolute;z-index:2;right:34px;top:50%;
+    width:160px;height:160px;overflow:hidden;
     background:#FFFDF8;border:7px solid #FFFDF8;border-radius:26px;
     box-shadow:0 12px 26px rgba(45,25,10,.16),0 2px 5px rgba(45,25,10,.08);
     transform-origin:center;will-change:transform,opacity;
+    translate:0 -50%;opacity:0;pointer-events:none;
   }
   .section-art-img{
     display:block;width:100%;height:100%;border-radius:18px;
@@ -285,10 +287,20 @@
     background-position:center;background-size:cover;background-repeat:no-repeat;
     transform-origin:center;will-change:transform,opacity;
   }
-  .section-art.is-spinning{animation:artFrameIn .8s cubic-bezier(.2,.8,.2,1) both}
-  .section-art.is-spinning .section-art-img{animation:artSpinIn .95s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes artFrameIn{0%{opacity:0;transform:scale(.72) translateY(8px)}100%{opacity:1;transform:none}}
-  @keyframes artSpinIn{0%{transform:rotate(-210deg) scale(.72);opacity:.15}70%{transform:rotate(10deg) scale(1.05);opacity:1}100%{transform:rotate(0) scale(1);opacity:1}}
+  .section-art.is-spinning{animation:chapterCard 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .section-art.is-spinning .section-art-img{animation:chapterImage 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes chapterCard{
+    0%{opacity:0;transform:scale(.7) rotate(-140deg)}
+    22%{opacity:1;transform:scale(1) rotate(0)}
+    42%{opacity:1;transform:scale(1) rotate(0)}
+    100%{opacity:0;transform:scale(.62) rotate(480deg)}
+  }
+  @keyframes chapterImage{
+    0%{opacity:.2;transform:scale(.8)}
+    22%{opacity:1;transform:scale(1)}
+    42%{opacity:1;transform:scale(1)}
+    100%{opacity:.1;transform:scale(.8)}
+  }
   @media (prefers-reduced-motion:reduce){.section-art.is-spinning,.section-art.is-spinning .section-art-img{animation:none}}
   .group-title{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:15px;font-weight:800;color:var(--green-900);letter-spacing:.02em}
   .group-title:first-of-type{margin-top:4px}
@@ -543,7 +555,7 @@
     .tl-time{font-size:12.5px}
     .timeline::before{left:calc(var(--tw) + 12px)}
     .section-title h2{font-size:24px}
-    .section-art{width:126px;height:126px;border-width:6px;border-radius:22px}
+    .section-art{right:22px;width:126px;height:126px;border-width:6px;border-radius:22px}
     .section-art-img{border-radius:15px}
   }
   @media (max-width:560px){
@@ -553,7 +565,7 @@
     .section{padding:22px 16px 24px;border-radius:20px;margin-bottom:18px}
     .section-head{gap:10px}
     .section-title h2{font-size:22px}
-    .section-art{width:104px;height:104px;border-width:5px;border-radius:18px}
+    .section-art{right:16px;width:104px;height:104px;border-width:5px;border-radius:18px}
     .section-art-img{border-radius:12px}
     .section::before{width:320px;right:-90px;top:-70px}
     .nav-link{padding:8px 5px;font-size:12.5px}
@@ -1010,6 +1022,9 @@
   <!-- 01 -->
   <section class="section panel" id="schedule" aria-labelledby="schedule-title">
     <div class="section-head has-art">
+      <div class="section-art" aria-hidden="true">
+        <span class="section-art-img" aria-hidden="true"></span>
+      </div>
       <span class="section-num" aria-hidden="true">01</span>
       <div class="section-title">
         <h2 id="schedule-title">行程</h2>
@@ -1109,6 +1124,9 @@
   <!-- 02 -->
   <section class="section panel" id="activities" aria-labelledby="activities-title">
     <div class="section-head has-art">
+      <div class="section-art" aria-hidden="true">
+        <span class="section-art-img" aria-hidden="true"></span>
+      </div>
       <span class="section-num" aria-hidden="true">02</span>
       <div class="section-title">
         <h2 id="activities-title">圣诞活动</h2>
@@ -1193,6 +1211,9 @@
   <!-- 03 -->
   <section class="section panel" id="gear" aria-labelledby="gear-title">
     <div class="section-head has-art">
+      <div class="section-art" aria-hidden="true">
+        <span class="section-art-img" aria-hidden="true"></span>
+      </div>
       <span class="section-num" aria-hidden="true">03</span>
       <div class="section-title">
         <h2 id="gear-title">清单</h2>
@@ -1281,6 +1302,9 @@
   <!-- 04 -->
   <section class="section panel" id="tips" aria-labelledby="tips-title">
     <div class="section-head has-art">
+      <div class="section-art" aria-hidden="true">
+        <span class="section-art-img" aria-hidden="true"></span>
+      </div>
       <span class="section-num" aria-hidden="true">04</span>
       <div class="section-title">
         <h2 id="tips-title">提示</h2>
