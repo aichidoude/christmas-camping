@@ -792,42 +792,6 @@
     .ring-value{font-size:12px}
   }
 
-  /* Full-screen chapter card that appears briefly on page entry. */
-  .page-intro{
-    position:fixed;inset:0;z-index:90;display:none;
-    padding:clamp(8px,2vmin,24px);
-    background:radial-gradient(circle at 50% 42%,rgba(27,78,52,.98) 0%,rgba(8,34,22,.995) 62%,rgba(4,20,13,1) 100%);
-    overflow:hidden;pointer-events:none;
-  }
-  .page-intro.is-playing{display:flex;animation:pageIntroVeil 1.35s ease both}
-  .page-intro-card{
-    flex:1;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;
-    background-color:#F5EBDC;background-position:center;background-size:cover;background-repeat:no-repeat;
-    border:clamp(7px,1.4vmin,16px) solid #FFFDF8;
-    border-radius:clamp(20px,3.2vmin,38px);
-    box-shadow:0 35px 90px rgba(0,0,0,.45);
-    transform-origin:center;will-change:transform,opacity;
-  }
-  .page-intro[data-page="schedule"] .page-intro-card{background-image:var(--art-schedule)}
-  .page-intro[data-page="activities"] .page-intro-card{background-image:var(--art-activities)}
-  .page-intro[data-page="gear"] .page-intro-card{background-image:var(--art-gear)}
-  .page-intro[data-page="tips"] .page-intro-card{background-image:var(--art-tips)}
-  .page-intro.is-playing .page-intro-card{animation:pageIntroCard 1.35s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes pageIntroVeil{
-    0%{opacity:0}
-    12%{opacity:1}
-    78%{opacity:1}
-    100%{opacity:0}
-  }
-  @keyframes pageIntroCard{
-    0%{opacity:0;transform:scale(.86) rotate(0deg)}
-    20%{opacity:1;transform:scale(1) rotate(0deg)}
-    42%{opacity:1;transform:scale(1) rotate(0deg)}
-    100%{opacity:0;transform:scale(.92) rotate(360deg)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .page-intro{display:none!important}
-  }
 </style>
 </head>
 <body id="top" class="is-home">
@@ -1380,10 +1344,6 @@
 
 </main>
 
-<div class="page-intro" id="pageIntro" aria-hidden="true">
-  <div class="page-intro-card"></div>
-</div>
-
 <footer class="footer">
   <div class="footer-ornaments" aria-hidden="true">
     <span style="--x:5%;--h:36px;--size:22px;--ball:#C94435;--ball-dark:#8C1E18"></span>
@@ -1671,31 +1631,6 @@
     return panelIds.indexOf(hash) !== -1 ? hash : null;
   }
 
-  var pageIntro = document.getElementById("pageIntro");
-  var pageIntroTimer = null;
-
-  function playPageIntro(id) {
-    if (!pageIntro) return;
-    if (pageIntroTimer) {
-      clearTimeout(pageIntroTimer);
-      pageIntroTimer = null;
-    }
-    var isContentPage = id === "schedule" || id === "activities" || id === "gear" || id === "tips";
-    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!isContentPage || prefersReduced) {
-      pageIntro.classList.remove("is-playing");
-      return;
-    }
-    pageIntro.setAttribute("data-page", id);
-    pageIntro.classList.remove("is-playing");
-    void pageIntro.offsetWidth;
-    pageIntro.classList.add("is-playing");
-    pageIntroTimer = setTimeout(function () {
-      pageIntro.classList.remove("is-playing");
-      pageIntroTimer = null;
-    }, 1450);
-  }
-
   function showPanel(id, shouldScroll) {
     if (panelIds.indexOf(id) === -1) id = "home";
     document.body.classList.toggle("is-home", id === "home");
@@ -1723,7 +1658,6 @@
       }
     }
     window.dispatchEvent(new CustomEvent("camp:panel", { detail: { id: id } }));
-    playPageIntro(id);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (link) {
